@@ -36,6 +36,7 @@ src/components/eridanus/      published components, with their registry.json
 src/lib/eridanus/             published helpers, with their registry.json
 src/hooks/eridanus/           published hooks, with their registry.json
 skills/                       published agent guidelines, with their registry.json
+gpui/themes/eridanus.json     the light and dark themes for GPUI Kit desktop apps, generated from src/index.css
 src/gallery/                  the docs site: a page per item and per shadcn primitive, with live examples
 scripts/                      install smoke test and release helpers
 docs/                         this plan
@@ -92,6 +93,10 @@ The repository is itself a shadcn project (Vite, React, Tailwind CSS v4, `compon
 | `app-shell`                                           | block          | inset layout: sidebar on the window background with an optional tenant switcher and ⌘K search entry, the page in a card, the account menu with the theme choice beside footer buttons, an optional top bar for a breadcrumb and page actions; collapsed, it opens over the page on hover |
 | `ui-guidelines`                                       | file           | a Claude Code skill with the design rules and the item catalog                                                                                                                                                                                                                           |
 
+## GPUI Kit theme
+
+GPUI Kit (gpui-component) is a Rust desktop UI framework with no DOM, so the React items do not carry over; the palette does. `scripts/gpui-theme.ts` turns the `:root` and `.dark` tokens of `src/index.css` into `gpui/themes/eridanus.json`, the themes `Eridanus Light` and `Eridanus Dark` in GPUI Kit's theme format: every one of its color keys, hex from oklch, translucent web states flattened onto their surface, `radius` from `--radius` and `radius.lg` from the dialogs' corner. The file is not a registry item: GPUI apps download it into their `themes/` folder. It leaves the font size and family to GPUI, because `font.size` is the window's rem. Component behaviour (pills, toolbar heights, tinted badges) is not in a theme and stays with whoever builds the GPUI components.
+
 ## Quality gates
 
 Bun is the only toolchain, on its canary channel until `bun lint` reaches a stable release. It installs (`bun.lock`; the project `.npmrc` pins the public registry over any mirror in a user's own `~/.npmrc`), runs the scripts, runs Vite and the shadcn CLI on its own runtime, and formats (`bun fmt`), lints (`bun lint`) and type-checks (`bun check`) with the settings in `bunfig.toml`. There is no Node, TypeScript, Biome or ESLint install.
@@ -99,7 +104,7 @@ Bun is the only toolchain, on its canary channel until `bun lint` reaches a stab
 Every push runs:
 
 1. `bun check`, `bun lint` (no warnings allowed) and `bun fmt --check` over the whole repository.
-2. `shadcn registry validate`: the schemas, the includes and every referenced file.
+2. `shadcn registry validate`: the schemas, the includes and every referenced file; and `scripts/gpui-theme.ts --check`, which fails when the GPUI theme is out of date with `src/index.css` or any of its text pairs falls under 4.5:1 (3:1 for the focus ring).
 3. The gallery build, which renders every published component.
 4. The install smoke test: `shadcn build` the items, point their Eridanus dependencies at the built files, create a fresh Vite app, `init` it from the built `base`, `add` every item, then type-check and build that app. This catches missing dependencies and import paths that only break after the CLI rewrites them.
 

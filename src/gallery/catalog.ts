@@ -37,7 +37,9 @@ export interface DocFile {
 
 export interface DocEntry {
   name: string;
-  kind: "eridanus" | "primitive";
+  /** guide: a page of its own, such as the GPUI Kit theme, that the
+   * shadcn CLI does not install. */
+  kind: "eridanus" | "primitive" | "guide";
   title: string;
   /** Registry descriptions are English only and mark code with backticks;
    * the primitives have both languages. */
@@ -77,6 +79,7 @@ const GROUPS: { id: string; title: Localized; names: string[] }[] = [
       "theme-provider",
       "locale-provider",
       "ui-guidelines",
+      "gpui-theme",
     ],
   },
   {
@@ -410,8 +413,30 @@ function primitiveEntries(): DocEntry[] {
     });
 }
 
+/** Pages for what ships outside the shadcn registry. */
+const GUIDES: DocEntry[] = [
+  {
+    name: "gpui-theme",
+    kind: "guide",
+    title: "GPUI Kit theme",
+    description: {
+      "zh-CN":
+        "给 GPUI Kit（gpui-component）桌面应用用的 Eridanus 亮色和暗色主题：颜色、状态色和圆角由 `src/index.css` 生成，对比度检查与 Web 端相同。",
+      "en-US":
+        "The Eridanus light and dark themes for GPUI Kit (gpui-component) desktop apps: colors, status colors and corners generated from `src/index.css`, held to the same contrast checks as the web.",
+    },
+    type: "theme",
+    group: "start",
+    install: "",
+    dependencies: [],
+    registryDependencies: [],
+    files: [],
+  },
+];
+
 export const ENTRIES: DocEntry[] = [
   ...eridanusEntries(),
+  ...GUIDES,
   ...primitiveEntries(),
 ];
 

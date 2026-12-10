@@ -17,6 +17,7 @@ import { ThemeSwitch } from "./components/theme-switch";
 import "./gallery.css";
 import { useT } from "./i18n";
 import { DocPage } from "./pages/doc-page";
+import { GpuiThemePage } from "./pages/gpui-theme";
 import { Home } from "./pages/home";
 import { docHref, useRoute } from "./router";
 
@@ -133,6 +134,8 @@ export function App() {
                 {t("，从目录里找找。", " and look for it in the navigation.")}
               </p>
             </div>
+          ) : entry?.name === "gpui-theme" ? (
+            <GpuiThemePage entry={entry} />
           ) : entry ? (
             <DocPage key={entry.name} entry={entry} />
           ) : (
