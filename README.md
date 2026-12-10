@@ -16,9 +16,12 @@ bun check            # type-check, lint, format check, registry validation and t
 bun fmt              # format, sort imports and Tailwind classes
 bun lint --fix       # apply safe lint fixes
 bun run test:install # install every item into a fresh app and build it
+bun run gpui:theme   # regenerate the GPUI Kit theme from src/index.css
 ```
 
 Bun's linter ships only in canary builds so far: `bun upgrade --canary`.
+
+A GPUI Kit desktop app can use the same palette: [gpui/themes/eridanus.json](gpui/themes/eridanus.json) holds the themes `Eridanus Light` and `Eridanus Dark`.
 
 See [docs/plan.md](docs/plan.md) for the scope, layout and roadmap.
 

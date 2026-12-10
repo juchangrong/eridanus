@@ -29,10 +29,10 @@ import { exampleIn, examplesFor } from "../examples";
 import { useT } from "../i18n";
 import { docHref } from "../router";
 
-const HEADING =
+export const HEADING =
   "m-0 scroll-mt-20 font-heading font-semibold tracking-tight outline-none";
 
-function H2({ id, children }: { id: string; children: ReactNode }) {
+export function H2({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2 id={id} tabIndex={-1} className={`${HEADING} border-b pb-2 text-xl`}>
       {children}
@@ -51,7 +51,7 @@ function usageOf(entry: DocEntry) {
     : `import {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "${entry.importPath}";`;
 }
 
-function Pager({ entry }: { entry: DocEntry }) {
+export function Pager({ entry }: { entry: DocEntry }) {
   const index = ORDER.indexOf(entry);
   const previous = ORDER[index - 1];
   const next = ORDER[index + 1];

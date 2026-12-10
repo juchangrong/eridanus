@@ -9,7 +9,8 @@
     "build": "bun --bun vite build",
     "registry:validate": "bun --bun shadcn registry validate",
     "test:install": "bun scripts/smoke.ts",
-    "check": "bun check --no-script && bun lint --no-script --max-warnings 0 && bun fmt --no-script --check && bun run registry:validate && bun run build"
+    "gpui:theme": "bun scripts/gpui-theme.ts",
+    "check": "bun check --no-script && bun lint --no-script --max-warnings 0 && bun fmt --no-script --check && bun run registry:validate && bun scripts/gpui-theme.ts --check && bun run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

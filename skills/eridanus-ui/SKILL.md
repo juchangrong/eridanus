@@ -145,3 +145,13 @@ A list page:
 ```
 
 A read that fails before any data arrives shows only the `Notice` with a retry action; a refresh that fails later keeps the last data on screen under the notice.
+
+## GPUI Kit apps
+
+A Rust desktop app on GPUI Kit (gpui-component) gets the same palette from `gpui/themes/eridanus.json` in the Eridanus repository, with the themes `Eridanus Light` and `Eridanus Dark`; the React items above do not apply there. Load the file with `ThemeRegistry` and apply a theme by name, then:
+
+- Read colors from `cx.theme()` by role (`danger` is Eridanus's `destructive`), never raw hex.
+- Make controls pills with `rounded_full`; the theme's `radius` (8) is for everything else and `radius.lg` for dialogs.
+- Keep status readable without color: a tone word or icon beside every status color, as `ToneBadge` does.
+- Leave `font.size` alone: it is the window's rem and scales spacing with text.
+- Change the tokens in `src/index.css` and run `bun run gpui:theme`; never edit the JSON.
